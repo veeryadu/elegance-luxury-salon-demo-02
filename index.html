@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elegance Luxury Salon | Etah</title>
+<meta name="description" content="Elegance Luxury Salon, Etah. Beauty, bridal makeup and luxury salon experience.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--wine:#481b30;--gold:#d9b879;--cream:#fff8ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:#281b20;font-family:Georgia,serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font:inherit}
+nav{position:sticky;top:0;z-index:10;background:#fffaf4ee;backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:17px 6%;box-shadow:0 3px 20px #0001}
+.logo{font-size:22px;color:var(--wine);letter-spacing:3px;font-weight:bold}
+.logo small{display:block;font:9px Arial;letter-spacing:5px;text-align:center}
+.links{display:flex;gap:23px;font:12px Arial;text-transform:uppercase}
+.links a:hover{color:#b28a4b}
+.menu{display:none;background:none;border:0;font-size:25px}
+.hero{min-height:660px;background:linear-gradient(115deg,#210e19,#632b43);color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px 8%;overflow:hidden}
+.eyebrow{color:var(--gold);font:11px Arial;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:clamp(48px,6vw,83px);font-weight:normal;line-height:1.02;margin:25px 0}
+h1 em{color:var(--gold)}
+.hero p{font:15px/1.9 Arial;color:#e7d9dc;max-width:470px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#27121c;padding:15px 23px;font:11px Arial;letter-spacing:1.5px;text-transform:uppercase}
+.btn.alt{background:transparent;color:white}
+.hero-img{height:500px;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.hero-img img{height:90%;width:75%;object-fit:cover;border-radius:48% 48% 5px 5px;border:2px solid var(--gold);box-shadow:20px 30px 70px #0008;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-15px) rotate(2deg)}}
+section{padding:85px 7%}
+.heading{text-align:center;margin:0 auto 42px;max-width:650px}
+.heading span{font:11px Arial;letter-spacing:4px;color:#a37a3e}
+.heading h2{font-size:clamp(35px,4vw,53px);font-weight:normal;color:var(--wine);margin:14px}
+.heading p{font:14px/1.8 Arial;color:#796c70}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about img{width:100%;height:420px;object-fit:cover}
+.about h2{font-size:45px;color:var(--wine);font-weight:normal;margin:20px 0}
+.about p{font:14px/2 Arial;color:#756970}
+.services{background:#eee1d6}
+.servicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service{background:#fffaf4;padding:30px;border:1px solid #dfcdb8;transition:.4s}
+.service:hover{transform:translateY(-9px);box-shadow:0 15px 30px #481b3020}
+.service h3{font-weight:normal;color:var(--wine);font-size:24px}
+.service p{font:13px/1.8 Arial;color:#786b70;margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.gallery img{width:100%;height:260px;object-fit:cover;cursor:pointer;transition:.4s}
+.gallery img:hover{transform:scale(1.04)}
+.reviewarea{background:#26121d;color:white}
+.reviewarea .heading h2{color:white}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{border:1px solid #ffffff33;padding:28px;font:14px/1.8 Arial;color:#e8dce0}
+.review b{display:block;color:var(--gold);margin-top:15px}
+.visit{text-align:center;background:#eee1d6}
+.visit p{font:14px/2 Arial;color:#71646a;margin:18px}
+footer{text-align:center;background:#170b12;color:#dfcfcf;padding:30px;font:12px/2 Arial}
+footer b{color:var(--gold)}
+.modal{position:fixed;inset:0;background:#080408f5;z-index:50;display:none;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal img{max-width:88%;max-height:85%;object-fit:contain}
+.modal button{position:absolute;background:none;border:0;color:white;font-size:38px}
+.close{right:20px;top:10px}.prev{left:15px}.next{right:15px}
+.admin{position:fixed;inset:0;background:#160b12f5;z-index:70;display:none;overflow:auto;padding:20px}
+.admin.show{display:block}
+.panel{max-width:850px;background:#fff8ee;margin:20px auto;padding:25px}
+.panel h2{color:var(--wine);font-weight:normal;margin-bottom:20px}
+.panel input,.panel textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #cdbda9}
+.panel label{font:12px Arial}
+.note{font:12px/1.7 Arial;background:#eee1d6;padding:13px;margin:15px 0}
+@media(max-width:750px){
+.links{display:none;position:absolute;top:60px;left:0;right:0;background:#fff;padding:22px;flex-direction:column}
+.links.open{display:flex}.menu{display:block}
+.hero{grid-template-columns:1fr;padding:65px 7% 20px}
+.hero-img{height:390px}.hero-img img{height:90%;width:70%}
+.about{grid-template-columns:1fr}
+.servicegrid{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:1fr 1fr}
+.gallery img{height:200px}
+.reviews{grid-template-columns:1fr}
+}
+@media(max-width:420px){.servicegrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="#">ELEGANCE<small>LUXURY SALON</small></a>
+<div class="links" id="links">
+<a href="#about">About</a><a href="#services">Services</a>
+<a href="#gallery">Gallery</a><a href="#reviews">Reviews</a>
+<a href="#visit">Location</a>
+</div>
+<button class="menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+</nav>
+
+<header class="hero">
+<div>
+<div class="eyebrow">Beauty · Grace · Confidence</div>
+<h1>Your Beauty,<br><em>Our Artistry.</em></h1>
+<p>Discover a luxury salon experience where every detail is designed to make you feel radiant, confident and beautifully you.</p>
+<div class="actions">
+<button class="btn" onclick="booking()">WhatsApp Booking</button>
+<button class="btn alt" onclick="booking()">Call Salon</button>
+</div>
+</div>
+<div class="hero-img">
+<img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=85" alt="Beauty salon">
+</div>
+</header>
+
+<section id="about">
+<div class="about">
+<img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=85" alt="Beauty portrait">
+<div>
+<div class="eyebrow">THE ELEGANCE EXPERIENCE</div>
+<h2>Where Beauty Meets Luxury</h2>
+<p>At Elegance Luxury Salon, beauty is personal. Experience timeless style, thoughtful care and a touch of luxury. We believe every person deserves to feel confident and beautiful.</p>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="heading"><span>OUR EXPERTISE</span><h2>Signature Services</h2><p>Discover beauty services designed around your style.</p></div>
+<div class="servicegrid" id="servicegrid">
+<div class="service"><h3>Bridal Makeup</h3><p>Elegant bridal looks for your special day.</p></div>
+<div class="service"><h3>Party Makeup</h3><p>Beautiful looks for every celebration.</p></div>
+<div class="service"><h3>Hair Styling</h3><p>Fresh cuts, styling and polished finishes.</p></div>
+<div class="service"><h3>Skin & Facials</h3><p>Relaxing beauty and skincare experience.</p></div>
+<div class="service"><h3>Hair Treatments</h3><p>Care-focused treatments for your hair.</p></div>
+<div class="service"><h3>Manicure & Pedicure</h3><p>Luxury finishing touches and nail care.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="heading"><span>OUR BEAUTY JOURNAL</span><h2>Gallery of Elegance</h2><p>Tap any photo to see it in full screen.</p></div>
+<div class="gallery" id="gallerygrid"></div>
+</section>
+
+<section class="reviewarea" id="reviews">
+<div class="heading"><span>CLIENT LOVE</span><h2>Moments of Beauty</h2><p>Every visit deserves a beautiful experience.</p></div>
+<div class="reviews">
+<div class="review">“Beauty is personal. Your special look should be too.”<b>— Bridal Moments</b></div>
+<div class="review">“A little luxury, a little self-care, a lot of confidence.”<b>— Elegance Experience</b></div>
+<div class="review">“Celebrate your beauty in your own unique way.”<b>— Beauty Moments</b></div>
+</div>
+</section>
+
+<section class="visit" id="visit">
+<div class="heading"><span>COME SAY HELLO</span><h2>Visit Our Salon</h2>
+<p>Santosh Nagar Gate No. 3, In Front of Railway Station,<br>Dinesh Nagar, Etah, Uttar Pradesh 207001</p>
+<a class="btn" href="https://maps.app.goo.gl/rGWmrqR9GYWCE59e9?g_st=aw" target="_blank">Open Google Maps</a>
+<div class="actions" style="justify-content:center">
+<button class="btn" onclick="booking()">WhatsApp Booking</button>
+<button class="btn alt" style="color:#481b30" onclick="booking()">Call Salon</button>
+</div>
+</div>
+</section>
+
+<footer><b>ELEGANCE LUXURY SALON</b><br>ETAH · UTTAR PRADESH<br>Website crafted by ROY TECHNOLOGY</footer>
+
+<div class="modal" id="modal">
+<button class="close" onclick="closeGallery()">×</button>
+<button class="prev" onclick="move(-1)">‹</button>
+<img id="bigimg" src="" alt="Gallery image">
+<button class="next" onclick="move(1)">›</button>
+</div>
+
+<div class="admin" id="admin">
+<div class="panel">
+<h2>Elegance Luxury Salon — Admin</h2>
+<div id="login">
+<p>Demo Admin Login</p>
+<label>DEMO PASSWORD</label>
+<input id="password" type="password" placeholder="Enter demo password">
+<button class="btn" onclick="login()">Login</button>
+<p class="note">Demo password: demo123</p>
+</div>
+<div id="dashboard" style="display:none">
+<p class="note">यह Demo Admin है। बदलाव केवल इसी Browser में Save होंगे। सभी Visitors तक Live Update के लिए Backend और Cloud Database जोड़ना होगा।</p>
+<label>HERO TITLE</label><input id="editTitle">
+<label>HERO DESCRIPTION</label><textarea id="editDesc"></textarea>
+<label>ABOUT TITLE</label><input id="editAbout">
+<label>ABOUT DESCRIPTION</label><textarea id="editAboutDesc"></textarea>
+<button class="btn" onclick="save()">Save Changes</button>
+<button class="btn" onclick="reset()">Reset</button>
+<p class="note">Planned modules: Services, Gallery, Bookings, Customers, Reviews, Notifications, Analytics, Revenue, Staff Accounts, Security and Backup.</p>
+</div>
+<button class="btn" onclick="document.getElementById('admin').classList.remove('show')">Close Admin</button>
+</div>
+</div>
+
+<script>
+const photos=[
+"photo-1519694750000-3d5b6c4f6c1b",
+"photo-1524504388940-b1c1722653e1",
+"photo-1524250502761-1ac6f2e30d43",
+"photo-1488426862026-3ee34a7d66df",
+"photo-1534528741775-53994a69daeb",
+"photo-1508214751196-bcfd4ca60f91",
+"photo-1509967419530-da38b4704bc6",
+"photo-1517841905240-472988babdf9",
+"photo-1529139574466-a303027c1d8b",
+"photo-1509631179647-0177331693ae",
+"photo-1525507119028-ed4c629a60a3",
+"photo-1523263685509-57c1d050d19b",
+"photo-1524504388940-b1c1722653e1",
+"photo-1515886657613-9f3515b0c78f",
+"photo-1529139574466-a303027c1d8b",
+"photo-1483985988355-763728e1935b",
+"photo-1539109136881-3be0616acf4b",
+"photo-1524250502761-1ac6f2e30d43",
+"photo-1517841905240-472988babdf9",
+"photo-1508214751196-bcfd4ca60f91",
+"photo-1524504388940-b1c1722653e1",
+"photo-1488426862026-3ee34a7d66df",
+"photo-1534528741775-53994a69daeb",
+"photo-1509631179647-0177331693ae",
+"photo-1525507119028-ed4c629a60a3",
+"photo-1523263685509-57c1d050d19b",
+"photo-1515886657613-9f3515b0c78f",
+"photo-1483985988355-763728e1935b",
+"photo-1539109136881-3be0616acf4b",
+"photo-1509967419530-da38b4704bc6"
+];
+const urls=photos.map(x=>`https://images.unsplash.com/${x}?auto=format&fit=crop&w=800&q=80`);
+let current=0;
+const grid=document.getElementById('gallerygrid');
+urls.forEach((url,i)=>{
+let img=document.createElement('img');
+img.src=url;img.alt='Beauty gallery photo '+(i+1);
+img.loading='lazy';img.onclick=()=>openGallery(i);grid.appendChild(img);
+});
+function openGallery(i){current=i;document.getElementById('bigimg').src=urls[i];document.getElementById('modal').classList.add('show')}
+function closeGallery(){document.getElementById('modal').classList.remove('show')}
+function move(d){current=(current+d+urls.length)%urls.length;document.getElementById('bigimg').src=urls[current]}
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'){closeGallery();document.getElementById('admin').classList.remove('show')}
+if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);
+});
+function booking(){alert('Demo button: Salon ka WhatsApp aur Call number abhi available nahi hai. Number milne par activate kar denge.')}
+function login(){
+if(document.getElementById('password').value==='demo123'){
+document.getElementById('login').style.display='none';
+document.getElementById('dashboard').style.display='block';
+let c=JSON.parse(localStorage.getItem('elegance')||'{}');
+editTitle.value=c.title||'Your Beauty, Our Artistry.';
+editDesc.value=c.desc||'Discover a luxury salon experience where every detail is designed to make you feel radiant, confident and beautifully you.';
+editAbout.value=c.about||'Where Beauty Meets Luxury';
+editAboutDesc.value=c.aboutDesc||'At Elegance Luxury Salon, beauty is personal.';
+}else alert('Incorrect password');
+}
+function save(){
+let c={title:editTitle.value,desc:editDesc.value,about:editAbout.value,aboutDesc:editAboutDesc.value};
+localStorage.setItem('elegance',JSON.stringify(c));
+alert('Saved in this browser demo.');
+}
+function reset(){localStorage.removeItem('elegance');location.reload()}
+function openAdmin(){document.getElementById('admin').classList.add('show')}
+document.querySelector('footer').addEventListener('dblclick',openAdmin);
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a')openAdmin()});
+let themes=[['#481b30','#d9b879','#fff8ee'],['#593044','#dfc39a','#fff5ec'],['#39222e','#c7a16a','#faf0e5']];
+let t=0;
+setInterval(()=>{t=(t+1)%themes.length;document.documentElement.style.setProperty('--wine',themes[t][0]);document.documentElement.style.setProperty('--gold',themes[t][1]);document.documentElement.style.setProperty('--cream',themes[t][2])},9000);
+if(window.gsap){gsap.from('.hero h1',{y:45,opacity:0,duration:1});gsap.from('.hero p',{y:25,opacity:0,delay:.3,duration:1})}
+let saved=JSON.parse(localStorage.getItem('elegance')||'{}');
+if(saved.title)document.querySelector('.hero h1').innerHTML=saved.title;
+if(saved.desc)document.querySelector('.hero p').textContent=saved.desc;
+if(saved.about)document.querySelector('.about h2').textContent=saved.about;
+if(saved.aboutDesc)document.querySelector('.about p').textContent=saved.aboutDesc;
+</script>
+</body>
+</html>
